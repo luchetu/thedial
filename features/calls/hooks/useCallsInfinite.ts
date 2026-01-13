@@ -13,6 +13,7 @@ export function useCallsInfinite(params?: {
   channel?: string;
   fromDate?: string;
   toDate?: string;
+  query?: string;
 }) {
   const queryKey = ["calls", "infinite", params] as const;
 

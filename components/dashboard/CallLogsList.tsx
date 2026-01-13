@@ -59,6 +59,9 @@ import { DataTable, type ColumnDef } from "@/components/ui/data-table"
 import { type SortingState, type ColumnFiltersState } from "@tanstack/react-table"
 import { DateTimePickerWithRange } from "@/components/ui/datetime-range-picker"
 import type { DateRange } from "react-day-picker"
+import { useDebounce } from "@/hooks/useDebounce"
+import { Loader2, X } from "lucide-react"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
 const statusConfig: Record<string, { label: string; color: string; iconColor: string }> = {
   answered: { label: "Answered", color: "bg-green-100 text-green-800", iconColor: "text-green-600" },
@@ -127,7 +130,10 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
   const [dateRange, setDateRange] = useState<DateRange | undefined>()
 
   const [searchTerm, setSearchTerm] = useState<string>("")
+  const debouncedSearchTerm = useDebounce(searchTerm, 500)
   const [playingRecordingId, setPlayingRecordingId] = useState<string | null>(null)
+
+  // ... existing audio states ...
   const [audioProgress, setAudioProgress] = useState<number>(0)
   const [audioDuration, setAudioDuration] = useState<number>(0)
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -142,11 +148,12 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
   const statusFilterValue = (columnFilters.find(f => f.id === "status")?.value as string[])?.[0]
   const channelFilterValue = (columnFilters.find(f => f.id === "channel")?.value as string[])?.[0]
 
-  const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage } = useCallsInfinite({
+  const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching } = useCallsInfinite({
     status: statusFilterValue,
     channel: channelFilterValue,
     fromDate: dateRange?.from?.toISOString(),
     toDate: dateRange?.to?.toISOString(),
+    query: debouncedSearchTerm,
   })
 
   // Fetch contacts to match phone numbers with names
@@ -183,25 +190,7 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
     return data.pages.flat() || []
   }, [data])
 
-  // Filter calls by search term (client-side filtering)
-  const filteredCalls = useMemo(() => {
-    let filtered = allCalls
-
-    // Filter by search term (phone number or contact name)
-    if (searchTerm.trim()) {
-      const search = searchTerm.toLowerCase()
-      filtered = filtered.filter((call: CallRecord) => {
-        const source = call.sourceE164?.toLowerCase() || ""
-        const dest = call.destinationE164?.toLowerCase() || ""
-        const sourceName = getContactName(call.sourceE164)?.toLowerCase() || ""
-        const destName = getContactName(call.destinationE164)?.toLowerCase() || ""
-        return source.includes(search) || dest.includes(search) ||
-          sourceName.includes(search) || destName.includes(search)
-      })
-    }
-
-    return filtered
-  }, [allCalls, searchTerm, getContactName])
+  const isSearching = isFetching && !!debouncedSearchTerm
 
   // Infinite scroll: observe the load more element
   useEffect(() => {
@@ -363,7 +352,19 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
               <DirectionIcon className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-medium text-sm">{displayName}</p>
+              <div className="flex items-center gap-2">
+                <p className="font-medium text-sm">{displayName}</p>
+                {call.metadata?.transcription?.summary && (
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Sparkles className="h-3 w-3 text-purple-500 fill-purple-50" />
+                      </TooltipTrigger>
+                      <TooltipContent>AI Summary Available</TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                )}
+              </div>
               {contactName && displayPhoneNumber && (
                 <p className="text-xs text-muted-foreground">{displayPhoneNumber}</p>
               )}
@@ -682,11 +683,22 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search by phone number or contact name..."
+              placeholder="Search history, transcripts, or contacts..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 bg-white/50 backdrop-blur-sm"
+              className="pl-10 pr-10 bg-white/50 backdrop-blur-sm"
             />
+            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+              {isSearching && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm("")}
+                  className="p-1 hover:bg-slate-100 rounded-full transition-colors"
+                >
+                  <X className="h-4 w-4 text-muted-foreground" />
+                </button>
+              )}
+            </div>
           </div>
           <DateTimePickerWithRange
             date={dateRange}
@@ -697,7 +709,7 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
         <div className="flex-1 overflow-y-auto min-h-0 px-6 pb-6">
           <DataTable
             columns={columns}
-            data={filteredCalls}
+            data={allCalls}
             isLoading={isLoading}
             sorting={sorting}
             onSortingChange={setSorting}
@@ -710,11 +722,13 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
             {isFetchingNextPage && (
               <p className="text-sm text-muted-foreground">Loading more calls...</p>
             )}
-            {!hasNextPage && filteredCalls.length > 0 && (
+            {!hasNextPage && allCalls.length > 0 && (
               <p className="text-sm text-muted-foreground">No more calls to load</p>
             )}
-            {!isLoading && filteredCalls.length === 0 && (
-              <p className="text-sm text-muted-foreground">No calls found trying adjusting filters</p>
+            {!isLoading && allCalls.length === 0 && (
+              <p className="text-sm text-muted-foreground">
+                {debouncedSearchTerm ? `No results for "${debouncedSearchTerm}"` : "No calls found. Try adjusting filters."}
+              </p>
             )}
           </div>
         </div>

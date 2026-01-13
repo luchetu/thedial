@@ -6,6 +6,7 @@ export type TranscriptionData = {
   seconds?: number;
   summary?: string;
   text?: string;
+  actionItems?: string[];
 };
 
 export type CallRecordMetadata = {
@@ -36,6 +37,7 @@ export type ListUserCallsParams = {
   channel?: string;
   fromDate?: string; // ISO date string
   toDate?: string;   // ISO date string
+  query?: string;    // Search query
   limit?: number;
   offset?: number;
 };
@@ -47,6 +49,7 @@ export async function listUserCalls(params: ListUserCallsParams = {}): Promise<C
   if (params.channel) qs.set("channel", params.channel);
   if (params.fromDate) qs.set("from_date", params.fromDate);
   if (params.toDate) qs.set("to_date", params.toDate);
+  if (params.query) qs.set("q", params.query);
   if (typeof params.limit === "number") qs.set("limit", String(params.limit));
   if (typeof params.offset === "number") qs.set("offset", String(params.offset));
 
