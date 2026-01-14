@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Sparkles, ChevronRight, Briefcase, Landmark, ShieldCheck, PieChart, ClipboardCheck, MessageCircle, Smartphone, Database, CheckCircle2, Target, SearchCode, FileSearch, TrendingUp } from "lucide-react";
 
 export default function FinancePage() {
     return (
@@ -34,8 +35,8 @@ export default function FinancePage() {
                 </div>
             </section>
 
-            {/* Feature Section: The "How it Works" for Advisors */}
-            <section className="py-24 bg-slate-50 sm:py-32">
+            {/* Feature Section: The "How it Works" for Advisors - Slate Background */}
+            <section className="py-24 bg-slate-50 border-y border-slate-100 sm:py-32">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
                     <div className="mx-auto max-w-2xl lg:text-center">
                         <h2 className="text-base font-semibold leading-7 text-primary">Designed for Wealth Management</h2>
@@ -96,10 +97,78 @@ export default function FinancePage() {
                         </dl>
                     </div>
                 </div>
+            </section>            {/* Deep-Dive Features: Finance Powerhouse - White Background */}
+            <section className="w-full bg-white py-24">
+                <div className="mx-auto w-full max-w-6xl px-4">
+                    <div className="text-center mb-16 px-4">
+                        <h2 className="text-base font-semibold text-primary uppercase tracking-widest mb-4">Finance Powerhouse</h2>
+                        <h3 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl leading-tight">
+                            Infrastructure for <br />
+                            <span className="text-primary">High-Performance Wealth Firms</span>
+                        </h3>
+                        <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                            The Dial transforms client consultations into a structured financial archive that ensures compliance and portfolio accuracy.
+                        </p>
+                    </div>
+
+                    <div className="grid gap-12 lg:grid-cols-2">
+                        {/* AI-Powered Compliance Search */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <ShieldCheck className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">AI-Powered Compliance Search</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    Transform advisory history into a searchable compliance archive. Use Ask AI to instantly tag calls by ticker symbol or allocation preference, creating a chronological audit trail.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Wealth Stack Synchronization */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <ClipboardCheck className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">Wealth Stack Synchronization</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    End manual trade logging for good. Automatically generate speaker-diarized transcripts and meeting summaries ready to be exported directly into <strong>eMoney, Envestnet, or Salesforce Financial Services</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Institutional Treasury */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <Landmark className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">Institutional Treasury</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    Turn the firm's best client interactions into a training goldmine. Store successful HNW prospecting or objection-handling soundbites in a central, searchable library.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Mobile Advice Capture */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <Smartphone className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">Mobile Advice Capture</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    Capture specialized advice on the go. Securely record and transcribe after-hours portfolio updates or weekend check-ins using our native mobile bridge, ensuring audit-ready accuracy everywhere.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            {/* Browser Outbound Calling Section - White Background */}
-            <section className="w-full bg-white py-24">
+            {/* Browser Outbound Calling Section - Slate Background */}
+            <section className="w-full bg-slate-50 py-24 border-y border-slate-100">
                 <div className="mx-auto w-full max-w-6xl px-4">
                     <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
 
@@ -247,8 +316,8 @@ export default function FinancePage() {
                 </div>
             </section>
 
-            {/* Ask AI Section - Slate 50 Background */}
-            <section className="w-full bg-slate-50 py-24 border-y border-slate-100">
+            {/* Ask AI Section - White Background */}
+            <section className="w-full bg-white py-24">
                 <div className="mx-auto w-full max-w-6xl px-4">
                     <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
                         {/* Left text */}
@@ -298,44 +367,62 @@ export default function FinancePage() {
                         </div>
 
                         {/* Right Visual - Chat Interface */}
-                        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6">
-                            <div className="flex items-center gap-3 border-b border-slate-100 pb-4 mb-4">
-                                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                                    <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                        <div className="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-6 overflow-hidden relative">
+                            <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                                <div className="flex items-center gap-3">
+                                    <div className="h-3 w-3 rounded-full bg-red-500"></div>
+                                    <div className="h-3 w-3 rounded-full bg-yellow-500"></div>
+                                    <div className="h-3 w-3 rounded-full bg-green-500"></div>
                                 </div>
-                                <div>
-                                    <h3 className="font-bold text-slate-900">Ask AI Assistant</h3>
-                                    <p className="text-xs text-slate-500">Wealth Advisory Support</p>
-                                </div>
-                            </div>
-
-                            <div className="space-y-4">
-                                <div className="flex gap-3 justify-end">
-                                    <div className="bg-primary text-white px-4 py-2 rounded-2xl rounded-tr-none text-sm">
-                                        What specific tickers was Humphrey interested in adding?
-                                    </div>
-                                </div>
-                                <div className="flex gap-3">
-                                    <div className="h-8 w-8 rounded-full bg-slate-100 flex-shrink-0 flex items-center justify-center">
-                                        <svg className="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-                                    </div>
-                                    <div className="bg-slate-50 border border-slate-100 px-4 py-2 rounded-2xl rounded-tl-none text-sm text-slate-700">
-                                        <p className="font-semibold mb-1 text-slate-900">Wealth analysis:</p>
-                                        <ul className="list-disc list-inside space-y-1 ml-1">
-                                            <li><strong>Tickers:</strong> QQQ, MSFT, and VTI.</li>
-                                            <li><strong>Allocation:</strong> Totaling 15% of the growth bucket.</li>
-                                            <li><strong>Risk Note:</strong> Acknowledged potential volatility in the tech sector.</li>
-                                        </ul>
-                                    </div>
+                                <div className="flex items-center gap-2 text-[10px] text-primary font-bold uppercase tracking-widest">
+                                    <Sparkles className="h-3 w-3" /> Ask AI Active
                                 </div>
                             </div>
 
-                            <div className="mt-4 pt-4 border-t border-slate-100">
-                                <div className="relative">
-                                    <input type="text" placeholder="Ask about client review..." className="w-full bg-slate-50 border border-slate-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                                    <button className="absolute right-1 top-1 h-8 w-8 bg-primary rounded-full flex items-center justify-center text-white hover:bg-orange-600 transition-colors">
-                                        <svg className="w-4 h-4 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-                                    </button>
+                            <div className="space-y-6">
+                                {/* User Question */}
+                                <div className="flex gap-3 justify-end ml-12">
+                                    <div className="bg-primary text-white p-3 rounded-2xl rounded-tr-none text-[11px] font-medium shadow-lg shadow-primary/20">
+                                        "What specific tickers was Humphrey interested in adding? Tag for reallocation."
+                                    </div>
+                                </div>
+
+                                {/* AI Response */}
+                                <div className="flex gap-3 mr-8">
+                                    <div className="h-8 w-8 rounded-full bg-slate-800 flex-shrink-0 flex items-center justify-center border border-slate-700">
+                                        <Sparkles className="h-4 w-4 text-primary" />
+                                    </div>
+                                    <div className="bg-slate-800 p-4 rounded-2xl rounded-tl-none border border-slate-700">
+                                        <div className="space-y-3">
+                                            <p className="text-[11px] text-slate-300 leading-relaxed">
+                                                Based on the portfolio review with Humphrey:
+                                            </p>
+                                            <div className="grid grid-cols-2 gap-3">
+                                                <div className="p-2 rounded-lg bg-slate-900 border border-slate-600">
+                                                    <p className="text-[9px] text-slate-500 uppercase font-black">Tickers</p>
+                                                    <p className="text-[11px] font-bold text-white">QQQ, MSFT, VTI</p>
+                                                </div>
+                                                <div className="p-2 rounded-lg bg-orange-950/30 border border-orange-500/30">
+                                                    <p className="text-[9px] text-orange-500 uppercase font-black">Allocation</p>
+                                                    <p className="text-[11px] font-bold text-orange-200">15% Growth</p>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center gap-2 pt-1">
+                                                <div className="px-2 py-0.5 rounded bg-primary/20 border border-primary/40 text-[9px] font-bold text-primary"># Reallocation-Review</div>
+                                                <div className="text-[9px] text-slate-500 italic">Tagged for compliance review</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Input Mockup */}
+                                <div className="pt-4 border-t border-slate-800">
+                                    <div className="bg-slate-950 border border-slate-800 rounded-full px-4 py-2 flex items-center justify-between">
+                                        <span className="text-[10px] text-slate-500">Ask about client review...</span>
+                                        <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center">
+                                            <ChevronRight className="h-3 w-3 text-white" />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

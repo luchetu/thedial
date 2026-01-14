@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Sparkles, ChevronRight, Home as HomeIcon, Building2, Users, MapPin, ClipboardCheck, MessageCircle, Smartphone, Database, CheckCircle2, Target, ShieldCheck, HeartPulse, Stethoscope, FileSearch } from "lucide-react";
 
 export default function HealthcarePage() {
     return (
@@ -34,8 +35,8 @@ export default function HealthcarePage() {
                 </div>
             </section>
 
-            {/* Feature Section: The "How it Works" for Healthcare Providers */}
-            <section className="py-24 bg-slate-50 sm:py-32">
+            {/* Feature Section: The "How it Works" for Healthcare Providers - Slate Background */}
+            <section className="py-24 bg-slate-50 border-y border-slate-100 sm:py-32">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
                     <div className="mx-auto max-w-2xl lg:text-center">
                         <h2 className="text-base font-semibold leading-7 text-primary">Designed for Clinical Accuracy</h2>
@@ -96,10 +97,78 @@ export default function HealthcarePage() {
                         </dl>
                     </div>
                 </div>
+            </section>            {/* Deep-Dive Features: Healthcare Powerhouse - White Background */}
+            <section className="w-full bg-white py-24">
+                <div className="mx-auto w-full max-w-6xl px-4">
+                    <div className="text-center mb-16 px-4">
+                        <h2 className="text-base font-semibold text-primary uppercase tracking-widest mb-4">Healthcare Powerhouse</h2>
+                        <h3 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl leading-tight">
+                            Infrastructure for <br />
+                            <span className="text-primary">High-Performance Clinics</span>
+                        </h3>
+                        <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                            The Dial transforms clinical conversations into a structured medical archive that improves patient outcomes.
+                        </p>
+                    </div>
+
+                    <div className="grid gap-12 lg:grid-cols-2">
+                        {/* AI-Powered Clinical Search */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <FileSearch className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">AI-Powered Clinical Search</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    Transform consultation history into a searchable medical archive. Use Ask AI to instantly tag calls by symptom or diagnosis, creating a chronological history of patient care.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* EHR Synchronization Export */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <ClipboardCheck className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">EHR Synchronization Export</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    End manual charting for good. Automatically generate speaker-diarized transcripts and clinical summaries ready to be exported directly into <strong>Epic, Cerner, or AthenaHealth</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* The Clinic Treasury */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <HeartPulse className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">The Clinic Treasury</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    Turn the staff's best patient interactions into a training goldmine. Store successful care coordination or patient objection-handling soundbites in a central, searchable library.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Mobile Consult Capture */}
+                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                                <Stethoscope className="h-6 w-6" />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2">Mobile Consult Capture</h4>
+                                <p className="text-slate-600 leading-relaxed">
+                                    Capture specialized care on the go. Securely record and transcribe after-hours consultations or weekend check-ins using our native mobile bridge, ensuring clinical accuracy everywhere.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            {/* Browser Outbound Calling Section - White Background */}
-            <section className="w-full bg-white py-24">
+            {/* Browser Outbound Calling Section - Slate Background */}
+            <section className="w-full bg-slate-50 py-24 border-y border-slate-100">
                 <div className="mx-auto w-full max-w-6xl px-4">
                     <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
 
@@ -247,8 +316,8 @@ export default function HealthcarePage() {
                 </div>
             </section>
 
-            {/* Ask AI Section - Slate 50 Background */}
-            <section className="w-full bg-slate-50 py-24 border-y border-slate-100">
+            {/* Ask AI Section - White Background */}
+            <section className="w-full bg-white py-24">
                 <div className="mx-auto w-full max-w-6xl px-4">
                     <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
                         {/* Left text */}
@@ -298,44 +367,62 @@ export default function HealthcarePage() {
                         </div>
 
                         {/* Right Visual - Chat Interface */}
-                        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6">
-                            <div className="flex items-center gap-3 border-b border-slate-100 pb-4 mb-4">
-                                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                                    <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                        <div className="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-6 overflow-hidden relative">
+                            <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                                <div className="flex items-center gap-3">
+                                    <div className="h-3 w-3 rounded-full bg-red-500"></div>
+                                    <div className="h-3 w-3 rounded-full bg-yellow-500"></div>
+                                    <div className="h-3 w-3 rounded-full bg-green-500"></div>
                                 </div>
-                                <div>
-                                    <h3 className="font-bold text-slate-900">Ask AI Assistant</h3>
-                                    <p className="text-xs text-slate-500">Clinical Documentation Specialist</p>
-                                </div>
-                            </div>
-
-                            <div className="space-y-4">
-                                <div className="flex gap-3 justify-end">
-                                    <div className="bg-primary text-white px-4 py-2 rounded-2xl rounded-tr-none text-sm">
-                                        What medication dosage was changed during the call?
-                                    </div>
-                                </div>
-                                <div className="flex gap-3">
-                                    <div className="h-8 w-8 rounded-full bg-slate-100 flex-shrink-0 flex items-center justify-center">
-                                        <svg className="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-                                    </div>
-                                    <div className="bg-slate-50 border border-slate-100 px-4 py-2 rounded-2xl rounded-tl-none text-sm text-slate-700">
-                                        <p className="font-semibold mb-1 text-slate-900">Clinical summary:</p>
-                                        <ul className="list-disc list-inside space-y-1 ml-1">
-                                            <li><strong>Lisinopril:</strong> Increased from 10mg to 20mg once daily.</li>
-                                            <li><strong>Frequency:</strong> Start tonight.</li>
-                                            <li><strong>Follow-up:</strong> Assess blood pressure in 2 weeks.</li>
-                                        </ul>
-                                    </div>
+                                <div className="flex items-center gap-2 text-[10px] text-primary font-bold uppercase tracking-widest">
+                                    <Sparkles className="h-3 w-3" /> Ask AI Active
                                 </div>
                             </div>
 
-                            <div className="mt-4 pt-4 border-t border-slate-100">
-                                <div className="relative">
-                                    <input type="text" placeholder="Ask about encounter details..." className="w-full bg-slate-50 border border-slate-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                                    <button className="absolute right-1 top-1 h-8 w-8 bg-primary rounded-full flex items-center justify-center text-white hover:bg-orange-600 transition-colors">
-                                        <svg className="w-4 h-4 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-                                    </button>
+                            <div className="space-y-6">
+                                {/* User Question */}
+                                <div className="flex gap-3 justify-end ml-12">
+                                    <div className="bg-primary text-white p-3 rounded-2xl rounded-tr-none text-[11px] font-medium shadow-lg shadow-primary/20">
+                                        "What medication dosage was changed during the call? Also tag this for post-op review."
+                                    </div>
+                                </div>
+
+                                {/* AI Response */}
+                                <div className="flex gap-3 mr-8">
+                                    <div className="h-8 w-8 rounded-full bg-slate-800 flex-shrink-0 flex items-center justify-center border border-slate-700">
+                                        <Sparkles className="h-4 w-4 text-primary" />
+                                    </div>
+                                    <div className="bg-slate-800 p-4 rounded-2xl rounded-tl-none border border-slate-700">
+                                        <div className="space-y-3">
+                                            <p className="text-[11px] text-slate-300 leading-relaxed">
+                                                Based on the call with Humphrey:
+                                            </p>
+                                            <div className="grid grid-cols-2 gap-3">
+                                                <div className="p-2 rounded-lg bg-slate-900 border border-slate-600">
+                                                    <p className="text-[9px] text-slate-500 uppercase font-black">Medication</p>
+                                                    <p className="text-[11px] font-bold text-white">Lisinopril 20mg</p>
+                                                </div>
+                                                <div className="p-2 rounded-lg bg-orange-950/30 border border-orange-500/30">
+                                                    <p className="text-[9px] text-orange-500 uppercase font-black">Status</p>
+                                                    <p className="text-[11px] font-bold text-orange-200">Increased Dose</p>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center gap-2 pt-1">
+                                                <div className="px-2 py-0.5 rounded bg-primary/20 border border-primary/40 text-[9px] font-bold text-primary"># Post-Op-Review</div>
+                                                <div className="text-[9px] text-slate-500 italic">Tagged for clinical review</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Input Mockup */}
+                                <div className="pt-4 border-t border-slate-800">
+                                    <div className="bg-slate-950 border border-slate-800 rounded-full px-4 py-2 flex items-center justify-between">
+                                        <span className="text-[10px] text-slate-500">Ask about encounter details...</span>
+                                        <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center">
+                                            <ChevronRight className="h-3 w-3 text-white" />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
