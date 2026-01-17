@@ -15,6 +15,7 @@ interface TrunkConfigurationFormProps {
   isEditMode?: boolean;
   twilioTrunkSid?: string; // Twilio trunk SID for managing origination URLs
   existingCredentialListSid?: string; // Existing credential list SID to autofill when switching to "existing" mode
+  trunkId?: string; // The ID of the trunk being edited (if applicable)
 }
 
 export function TrunkConfigurationForm({
@@ -24,6 +25,7 @@ export function TrunkConfigurationForm({
   isEditMode = false,
   twilioTrunkSid,
   existingCredentialListSid,
+  trunkId,
 }: TrunkConfigurationFormProps) {
   const trunkType = useStore(form.store, (state: { values: TrunkFormValues }) => state.values.type);
 

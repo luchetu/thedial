@@ -29,6 +29,7 @@ export type CallRecord = {
   endedAt?: string | null;
   durationSeconds?: number | null;
   metadata?: CallRecordMetadata | null;
+  tags?: string[] | null;
 };
 
 export type ListUserCallsParams = {

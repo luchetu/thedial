@@ -37,11 +37,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Phone, PhoneIncoming, PhoneOutgoing, Clock, FileText, Play, Pause, Sparkles, Search, Volume2, UserPlus, StickyNote, PhoneCall, MoreHorizontal, MessageCircle, type LucideIcon } from "lucide-react"
+import { Phone, PhoneIncoming, PhoneOutgoing, Clock, FileText, Play, Pause, Sparkles, Search, Volume2, UserPlus, StickyNote, PhoneCall, MoreHorizontal, MessageCircle, Download, ClipboardCopy, Share2, type LucideIcon } from "lucide-react"
 import { toast } from "sonner"
 import Link from "next/link"
 import { useCallsInfinite } from "@/features/calls/hooks/useCallsInfinite"
-import type { CallRecord, TranscriptionData } from "@/features/calls/api"
+import { type CallRecord, type TranscriptionData, type TranscriptionSegment, getCallTranscript } from "@/features/calls/api"
 import { useCreateContact } from "@/features/contacts/hooks/useCreateContact"
 import { ContactDialog } from "@/components/contacts/ContactDialog"
 import { useContacts } from "@/features/contacts/hooks/useContacts"
@@ -97,6 +97,39 @@ export const statuses = [
     icon: Check,
   },
 ]
+
+// Helper to get consistent colors for tags based on their content
+const getTagStyle = (tag: string) => {
+  const lowerTag = tag.toLowerCase()
+
+  if (lowerTag.includes("project")) {
+    return "text-indigo-700 bg-indigo-50 border-indigo-200"
+  }
+
+  // Sentiment Tags
+  if (lowerTag === "sentiment: positive") return "text-green-700 bg-green-50 border-green-200"
+  if (lowerTag === "sentiment: negative") return "text-rose-700 bg-rose-50 border-rose-200"
+  if (lowerTag === "sentiment: neutral") return "text-slate-600 bg-slate-100 border-slate-200"
+
+  if (lowerTag.includes("urgent") || lowerTag.includes("critical") || lowerTag.includes("failed")) {
+    return "text-red-700 bg-red-50 border-red-200"
+  }
+  if (lowerTag.includes("sales") || lowerTag.includes("deal") || lowerTag.includes("won") || lowerTag.includes("purchase")) {
+    return "text-emerald-700 bg-emerald-50 border-emerald-200"
+  }
+  if (lowerTag.includes("support") || lowerTag.includes("issue") || lowerTag.includes("problem") || lowerTag.includes("complaint")) {
+    return "text-amber-700 bg-amber-50 border-amber-200"
+  }
+  if (lowerTag.includes("inquiry") || lowerTag.includes("question") || lowerTag.includes("info")) {
+    return "text-blue-700 bg-blue-50 border-blue-200"
+  }
+  if (lowerTag.includes("meeting") || lowerTag.includes("schedule") || lowerTag.includes("demo")) {
+    return "text-purple-700 bg-purple-50 border-purple-200"
+  }
+
+  // Default fallback for other tags
+  return "text-slate-600 bg-slate-50 border-slate-200"
+}
 
 function formatDuration(seconds?: number | null): string {
   if (!seconds || seconds <= 0) return "00:00:00"
@@ -318,6 +351,102 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
           description: "This call does not have a recording. Recordings are only available for answered calls."
         })
       }
+    }
+  }
+
+  const handleSmartCopy = async (call: CallRecord) => {
+    toast.info("Preparing export...", { duration: 1000 })
+    try {
+      // 1. Fetch full transcript if possible
+      let transcriptText = ""
+      try {
+        const segments = await getCallTranscript(call.id)
+        if (segments && segments.length > 0) {
+          transcriptText = segments
+            .map(s => `[${formatTimestamp(new Date(s.startTime * 1000).toISOString()).split(',')[1].trim()}] ${s.participantIdentity || 'Unknown'}: ${s.text}`)
+            .join("\n")
+        }
+      } catch (err) {
+        console.warn("Failed to fetch transcript for export", err)
+        transcriptText = "(Transcript unavailable)"
+      }
+
+      // 2. Format Data
+      const date = formatTimestamp(call.startedAt)
+      const duration = formatDuration(call.durationSeconds)
+      const summary = call.metadata?.transcription?.summary || "No summary available."
+      const actionItems = call.metadata?.transcription?.actionItems || []
+      const tags = call.tags || []
+
+      const exportText = `CALL REPORT
+Date: ${date}
+Duration: ${duration}
+Contact: ${getContactName(call.direction === 'inbound' ? call.sourceE164 : call.destinationE164) || 'Unknown'} (${call.direction === 'inbound' ? call.sourceE164 : call.destinationE164})
+
+SUMMARY
+${summary}
+
+ACTION ITEMS
+${actionItems.length > 0 ? actionItems.map(item => `- ${item}`).join("\n") : "- None"}
+
+TAGS
+${tags.length > 0 ? tags.map(t => `#${t}`).join(" ") : "None"}
+
+TRANSCRIPT
+${transcriptText}
+`
+
+      // 3. Copy
+      await navigator.clipboard.writeText(exportText)
+      toast.success("Copied to Clipboard", {
+        description: "Ready to paste into HubSpot, Follow Up Boss, or LionDesk."
+      })
+    } catch (err) {
+      console.error("Export failed", err)
+      toast.error("Export failed")
+    }
+  }
+
+  const handleDownloadJSON = async (call: CallRecord) => {
+    toast.info("Preparing download...", { duration: 1000 })
+    try {
+      // Fetch transcript
+      let segments: TranscriptionSegment[] = []
+      try {
+        segments = await getCallTranscript(call.id)
+      } catch (e) { /* ignore */ }
+
+      const data = {
+        metadata: {
+          id: call.id,
+          date: call.startedAt,
+          duration: call.durationSeconds,
+          direction: call.direction,
+          from: call.sourceE164,
+          to: call.destinationE164,
+          tags: call.tags
+        },
+        ai_analysis: {
+          summary: call.metadata?.transcription?.summary,
+          action_items: call.metadata?.transcription?.actionItems,
+        },
+        transcript: segments
+      }
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `call-export-${call.id}.json`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+
+      toast.success("Download started")
+    } catch (err) {
+      console.error("Download failed", err)
+      toast.error("Download failed")
     }
   }
 
@@ -562,6 +691,29 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
       cell: ({ row }) => <span className="text-sm text-muted-foreground">{formatTimestamp(row.original.startedAt)}</span>
     },
     {
+      accessorKey: "tags",
+      header: "Tags",
+      cell: ({ row }) => {
+        const tags = row.original.tags
+        if (!tags || tags.length === 0) return <span className="text-muted-foreground text-xs italic">No tags</span>
+
+        return (
+          <div className="flex flex-wrap gap-1 max-w-[200px]">
+            {tags.slice(0, 3).map((tag, i) => (
+              <Badge key={i} variant="outline" className={cn("text-[10px] h-5 px-1.5 py-0", getTagStyle(tag))}>
+                {tag}
+              </Badge>
+            ))}
+            {tags.length > 3 && (
+              <Badge variant="outline" className="text-[10px] h-5 px-1.5 py-0 border-slate-200 text-muted-foreground bg-slate-50">
+                +{tags.length - 3}
+              </Badge>
+            )}
+          </div>
+        )
+      }
+    },
+    {
       id: "actions",
       header: "Action",
       cell: ({ row }) => {
@@ -667,6 +819,17 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
                     <ArrowUpDown className="mr-2 h-4 w-4 rotate-45" /> Block Number
                   </div>
                 </DropdownMenuItem>
+
+                <DropdownMenuSeparator />
+
+                {/* Export */}
+                <DropdownMenuLabel>Export</DropdownMenuLabel>
+                <DropdownMenuItem onClick={() => handleSmartCopy(call)}>
+                  <ClipboardCopy className="mr-2 h-4 w-4" /> Copy for CRM
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleDownloadJSON(call)}>
+                  <Download className="mr-2 h-4 w-4" /> Download JSON
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -683,7 +846,7 @@ export function CallLogsList({ initialFilter, className }: CallLogsListProps) {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search history, transcripts, or contacts..."
+              placeholder="Search history, transcripts, tags, or contacts..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10 pr-10 bg-white/50 backdrop-blur-sm"

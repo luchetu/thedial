@@ -1,7 +1,5 @@
 "use client";
 
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -22,12 +20,6 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div className={className}>
-      {/* Breadcrumb Header Bar */}
-      <header className="flex h-12 shrink-0 items-center gap-2 px-4 border-b">
-        <SidebarTrigger className="-ml-1" />
-        <PageBreadcrumb />
-      </header>
-
       {/* Page Title Section */}
       <div className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">

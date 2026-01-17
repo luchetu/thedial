@@ -140,18 +140,7 @@ export default function RealEstatePage() {
                             </div>
                         </div>
 
-                        {/* The Office Treasury */}
-                        <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                            <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
-                                <Users className="h-6 w-6" />
-                            </div>
-                            <div>
-                                <h4 className="text-xl font-bold text-slate-900 mb-2">The Office Treasury</h4>
-                                <p className="text-slate-600 leading-relaxed">
-                                    Turn the team's best calls into a training goldmine. Store successful listing presentations or objection-handling soundbites in a central, searchable library for the whole office.
-                                </p>
-                            </div>
-                        </div>
+
 
                         {/* Native WhatsApp Capture */}
                         <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">

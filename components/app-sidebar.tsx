@@ -7,16 +7,13 @@ import {
   PhoneCall,
   Smartphone,
   Users,
-  LogOut,
-  User,
-  ChevronDown,
   ShoppingCart,
   BarChart3,
-  CreditCard,
+  Settings,
+  ChevronDown,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useLogout } from "@/features/auth/hooks/useLogout";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import {
@@ -78,16 +75,15 @@ const mainItems = [
     icon: Smartphone,
   },
   {
-    title: "Billing",
-    url: "/dashboard/settings/billing",
-    icon: CreditCard,
+    title: "Settings",
+    url: "/dashboard/settings",
+    icon: Settings,
   },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const logoutMutation = useLogout();
   const [isAddPhoneNumberDialogOpen, setIsAddPhoneNumberDialogOpen] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState<"call" | "buy" | null>(null);
@@ -122,7 +118,7 @@ export function AppSidebar() {
             <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
               <PopoverTrigger asChild>
                 <Button
-                  variant="secondary"
+                  variant="default"
                   size="sm"
                   className="mt-3 w-full min-w-0 justify-center gap-2 text-sm font-semibold group-data-[collapsible=icon]:h-11 group-data-[collapsible=icon]:w-11 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center"
                 >
@@ -195,9 +191,7 @@ export function AppSidebar() {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
-          {/* Footer content moved to Settings page */}
-        </SidebarFooter>
+
       </Sidebar>
 
       <AddPhoneNumberDialog

@@ -28,6 +28,7 @@ export function searchPhoneNumbers(params: SearchPhoneNumbersParams) {
 
 export interface BuyPhoneNumberInput {
   userId: string
+  organizationId?: string // Optional: Buy for Org
   phoneNumber: string
   country: string
   capabilities?: {
@@ -49,6 +50,10 @@ export function buyPhoneNumber(input: BuyPhoneNumberInput) {
     userId: input.userId,
     phoneNumber: input.phoneNumber,
     country: input.country,
+  }
+
+  if (input.organizationId) {
+    requestBody.organizationId = input.organizationId
   }
 
   if (input.friendlyName) {

@@ -27,13 +27,15 @@ export default function Footer() {
                         <Link href="/changelog" className="text-sm hover:text-white transition-colors">Changelog</Link>
                     </div>
 
-                    {/* Use Cases */}
+                    {/* Solutions */}
                     <div className="flex flex-col gap-4">
-                        <h3 className="text-sm font-semibold text-white">Use Cases</h3>
-                        <Link href="/solutions/sales" className="text-sm hover:text-white transition-colors">Sales Teams</Link>
-                        <Link href="/solutions/support" className="text-sm hover:text-white transition-colors">Customer Support</Link>
-                        <Link href="/solutions/recruiting" className="text-sm hover:text-white transition-colors">Recruiting</Link>
-                        <Link href="/solutions/startups" className="text-sm hover:text-white transition-colors">Startups</Link>
+                        <h3 className="text-sm font-semibold text-white">Solutions</h3>
+                        <Link href="/solutions" className="text-sm hover:text-white transition-colors">All Industries</Link>
+                        <Link href="/solutions/real-estate" className="text-sm hover:text-white transition-colors">Real Estate</Link>
+                        <Link href="/solutions/finance" className="text-sm hover:text-white transition-colors">Finance & Wealth</Link>
+                        <Link href="/solutions/legal" className="text-sm hover:text-white transition-colors">Legal</Link>
+                        <Link href="/solutions/insurance" className="text-sm hover:text-white transition-colors">Insurance</Link>
+                        <Link href="/solutions/healthcare" className="text-sm hover:text-white transition-colors">Healthcare</Link>
                     </div>
 
                     {/* Company */}

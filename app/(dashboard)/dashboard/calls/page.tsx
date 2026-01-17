@@ -8,7 +8,7 @@ import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 
 export default function CallsPage() {
   return (
-    <div className="flex h-screen">
+    <div className="flex h-full">
       {/* Secondary Menu */}
       <div className="w-64 shrink-0 border-r bg-muted/10 flex flex-col">
         <div className="px-6 pt-6 pb-2 shrink-0">
@@ -23,10 +23,7 @@ export default function CallsPage() {
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         {/* Breadcrumb Header Bar */}
-        <header className="flex h-12 shrink-0 items-center gap-2 px-4">
-          <SidebarTrigger className="-ml-1" />
-          <PageBreadcrumb />
-        </header>
+        {/* Breadcrumb Header Bar - Removed (Global) */}
 
         {/* Fixed Title Section */}
         <div className="flex-none px-6 pt-6 pb-4">

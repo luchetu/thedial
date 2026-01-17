@@ -102,7 +102,7 @@ export function RecordingsList({ className }: { className?: string }) {
 
   // Transform API data to UI model
   const recordings: Recording[] = (calls || [])
-    .filter(call => call.recordingUrl && call.recordingUrl.length > 0)
+    .filter(call => (call as any).recordingUrl && (call as any).recordingUrl.length > 0)
     .map(call => ({
       id: call.id,
       callId: call.id,
@@ -115,7 +115,7 @@ export function RecordingsList({ className }: { className?: string }) {
       summary: call.metadata?.transcription?.summary || "No summary available",
       aiTags: (call.metadata as { aiTags?: string[] } | null)?.aiTags || [],
       keywords: (call.metadata as { keywords?: string[] } | null)?.keywords || [],
-      recordingUrl: call.recordingUrl!,
+      recordingUrl: (call as any).recordingUrl!,
       isPlaying: false
     }));
 

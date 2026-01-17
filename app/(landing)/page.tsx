@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PhoneSystemSlider from "../../components/landing/PhoneSystemSlider";
-import { Home as HomeIcon, Building2, Key, MousePointerClick, ChevronRight, Target, Sparkles, Users, MessageCircle, Smartphone, ShieldCheck, Database, CheckCircle2, MapPin, Coins, ClipboardCheck } from "lucide-react";
+import { Home as HomeIcon, Building2, Key, MousePointerClick, ChevronRight, Target, Sparkles, Users, MessageCircle, Smartphone, ShieldCheck, Database, CheckCircle2, MapPin, Coins, ClipboardCheck, Smile } from "lucide-react";
 // import SlidingLogos from "@/components/landing/SlidingLogos";
 
 export default function Home() {
@@ -587,7 +587,7 @@ export default function Home() {
             <h2 className="text-base font-semibold text-primary uppercase tracking-widest mb-4">Professional Powerhouse</h2>
             <h3 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl leading-tight">
               Infrastructure for <br />
-              <span className="text-primary">High-Performance Teams</span>
+              <span className="text-primary">High-Performance Professionals</span>
             </h3>
             <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
               The Dial doesn't just record calls—it transforms your voice conversations into a structured business treasury that grows with every deal.
@@ -601,9 +601,9 @@ export default function Home() {
                 <MapPin className="h-6 w-6" />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-slate-900 mb-2">AI-Powered Property Search</h4>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">AI-Powered Universal Search</h4>
                 <p className="text-slate-600 leading-relaxed">
-                  Transform your call history into a searchable property archive. Use Ask AI to instantly tag calls by address, creating a chronological history of every negotiation for a specific listing.
+                  Transform your call history into a searchable business archive. Use Ask AI to instantly tag calls by project, client, or deal, creating a chronological history of every key negotiation.
                 </p>
               </div>
             </div>
@@ -621,18 +621,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* The Office Treasury */}
-            <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
-                <Users className="h-6 w-6" />
-              </div>
-              <div>
-                <h4 className="text-xl font-bold text-slate-900 mb-2">The Office Treasury</h4>
-                <p className="text-slate-600 leading-relaxed">
-                  Turn the team's best calls into a training goldmine. Store successful listing presentations or objection-handling soundbites in a central, searchable library for the whole office.
-                </p>
-              </div>
-            </div>
+
 
             {/* Native WhatsApp Capture */}
             <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
@@ -646,92 +635,69 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-
-      {/* Capabilities Section - White Background */}
-      <section className="w-full bg-white py-24 border-b border-slate-100">
-        <div className="mx-auto w-full max-w-6xl px-4">
-          {/* Section Header */}
-          <div className="mb-20">
-            <h2 className="text-base font-semibold text-primary uppercase tracking-widest mb-4">Platform Utility</h2>
-            <h3 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl text-left">
-              High-Fidelity Infrastructure <br /> for Every Conversation
-            </h3>
-          </div>
-
-          {/* Grid */}
-          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {/* Item 1 */}
-            <div>
-              <div className="mb-4 text-slate-400">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" /></svg>
+            {/* Automated Transcripts */}
+            <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" /></svg>
               </div>
-              <h3 className="text-base font-bold text-slate-900 mb-2">Automated Transcripts</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Get accurate, speaker-diarized transcripts for every call instantly. Search through history to find exactly what was said.
-              </p>
+              <div>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">Automated Transcripts</h4>
+                <p className="text-slate-600 leading-relaxed">
+                  Get accurate, speaker-diarized transcripts for every call instantly. Search through history to find exactly what was said.
+                </p>
+              </div>
             </div>
 
-            {/* Item 2 */}
-            <div>
-              <div className="mb-4 text-slate-400">
-                <Sparkles className="w-5 h-5" />
+            {/* AI Summaries */}
+            <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                <Sparkles className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-900 mb-2">AI Summaries & Action Items</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Stop taking notes. The Dial automatically generates concise summaries and extracts next steps from every conversation.
-              </p>
+              <div>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">AI Summaries & Action Items</h4>
+                <p className="text-slate-600 leading-relaxed">
+                  Stop taking notes. The Dial automatically generates concise summaries and extracts next steps from every conversation.
+                </p>
+              </div>
             </div>
 
-            {/* Item 3 */}
-            <div>
-              <div className="mb-4 text-slate-400">
-                <Target className="w-5 h-5" />
+            {/* Sentiment Tagging */}
+            <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                <Smile className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-900 mb-2">Sentiment Analysis</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Track customer satisfaction trends over time. Identify at-risk accounts or successful sales calls automatically.
-              </p>
+              <div>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">Automatic Sentiment Tagging</h4>
+                <p className="text-slate-600 leading-relaxed">
+                  Instantly see if a call ended positively or negatively. Our AI tags every conversation so you can spot at-risk deals at a glance.
+                </p>
+              </div>
             </div>
 
-            {/* Item 4 - Utility replace */}
-            <div>
-              <div className="mb-4 text-slate-400">
-                <Database className="w-5 h-5" />
+            {/* Secure Archive */}
+            <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                <Database className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-900 mb-2">Secure Business Archive</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Every call is encrypted and stored in a searchable vault. Keep years of business history accessible and compliant for your internal audit needs.
-              </p>
+              <div>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">Secure Business Archive</h4>
+                <p className="text-slate-600 leading-relaxed">
+                  Every call is encrypted and stored in a searchable vault. Keep years of business history accessible and compliant for your internal audit needs.
+                </p>
+              </div>
             </div>
 
-            {/* Item 5 - Utility replace */}
-            <div>
-              <div className="mb-4 text-slate-400">
-                <Smartphone className="w-5 h-5" />
+            {/* Crystalline Audio */}
+            <div className="flex gap-6 p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex-none h-12 w-12 rounded-2xl bg-orange-100 flex items-center justify-center text-primary">
+                <Smartphone className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-900 mb-2">Crystalline Audio Quality</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Network-level capture bypasses Bluetooth issues and hardware noise, delivering studio-quality audio for perfect transcription and analysis.
-              </p>
-            </div>
-            {/* Item 6 */}
-            <div>
-              <div className="mb-4 text-slate-400">
-                <MessageCircle className="w-5 h-5" />
+              <div>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">Crystalline Audio Quality</h4>
+                <p className="text-slate-600 leading-relaxed">
+                  Network-level capture bypasses Bluetooth issues and hardware noise, delivering studio-quality audio for perfect transcription and analysis.
+                </p>
               </div>
-              <div className="flex items-center gap-2 mb-2">
-                <h3 className="text-base font-bold text-slate-900">Share Soundbites</h3>
-                <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-400">
-                  Coming Soon
-                </span>
-              </div>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Clip important moments from calls into easily shareable audio snippets. Perfect for training or bug reporting.
-              </p>
             </div>
           </div>
         </div>

@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
-import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { useMyAnalyticsSummary, useMyAnalyticsTimeseries } from "@/features/analytics/hooks";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { BarChart3, Phone, PhoneIncoming, PhoneMissed, PhoneOff, Clock, Bot, FileText, CreditCard } from "lucide-react";
@@ -33,11 +31,7 @@ export default function AnalyticsPage() {
     })) ?? [];
 
   return (
-    <SidebarInset>
-      <header className="flex h-12 shrink-0 items-center gap-2 px-4">
-        <SidebarTrigger className="-ml-1" />
-        <PageBreadcrumb />
-      </header>
+    <>
 
       <div className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">
@@ -191,6 +185,6 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
       </div>
-    </SidebarInset>
+    </>
   );
 }

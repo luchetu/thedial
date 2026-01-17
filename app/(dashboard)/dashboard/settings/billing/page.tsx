@@ -3,18 +3,14 @@
 import { useEffect, useState } from "react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
-import { WalletCard } from "@/components/billing/WalletCard";
-import { LedgerTable } from "@/components/billing/LedgerTable";
-import { getMyWallet, getMyLedger, createCheckoutSession, Wallet, LedgerEntry } from "@/features/billing/api";
+import { WalletCard } from "@/features/billing/components/WalletCard";
+import { TransactionHistory } from "@/features/billing/components/TransactionHistory";
+import { createCheckoutSession } from "@/features/billing/api";
 import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
 import { Button } from "@/components/ui/button";
 
 export default function BillingPage() {
-    const [wallet, setWallet] = useState<Wallet | undefined>(undefined);
-    const [entries, setEntries] = useState<LedgerEntry[]>([]);
-    const [loading, setLoading] = useState(true);
     const { data: user } = useCurrentUser();
-    const email = user?.email || "";
 
     const handleBuy = async (productId: string) => {
         try {
@@ -24,24 +20,8 @@ export default function BillingPage() {
             }
         } catch (error) {
             console.error("Failed to create checkout session", error);
-            // Optionally add toast notification here
         }
     };
-
-    useEffect(() => {
-        const loadData = async () => {
-            try {
-                const [w, e] = await Promise.all([getMyWallet(), getMyLedger()]);
-                setWallet(w);
-                setEntries(e);
-            } catch (error) {
-                console.error("Failed to load billing data", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-        loadData();
-    }, []);
 
     return (
         <div className="flex h-screen flex-col">
@@ -52,11 +32,12 @@ export default function BillingPage() {
             <div className="flex-1 space-y-4 p-8 pt-6">
                 <header className="flex items-center justify-between">
                     <h2 className="text-3xl font-bold tracking-tight">Billing & Usage</h2>
-                    {/* Add tabs or actions here if needed */}
                 </header>
 
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <WalletCard wallet={wallet} loading={loading} />
+                    <div className="col-span-1">
+                        <WalletCard />
+                    </div>
 
                     {/* Credit Packages Card */}
                     <div className="rounded-xl border bg-card text-card-foreground shadow-sm col-span-1 md:col-span-2">
@@ -111,15 +92,7 @@ export default function BillingPage() {
                 </div>
 
                 <div className="rounded-xl border bg-card text-card-foreground shadow-sm">
-                    <div className="p-6 flex flex-row items-center justify-between space-y-0 pb-2 border-b">
-                        <div className="space-y-1">
-                            <h3 className="tracking-tight text-lg font-semibold">Usage History</h3>
-                            <p className="text-sm text-muted-foreground">View your recent transactions and usage.</p>
-                        </div>
-                    </div>
-                    <div>
-                        <LedgerTable entries={entries} loading={loading} />
-                    </div>
+                    <TransactionHistory />
                 </div>
             </div>
         </div>

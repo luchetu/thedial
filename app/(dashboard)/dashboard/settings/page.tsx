@@ -3,16 +3,16 @@
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Phone, User, Server, Blocks, ChevronRight, CreditCard, Shield, LogOut } from "lucide-react";
+import { Phone, User, Server, Blocks, ChevronRight, CreditCard, Shield, LogOut, Users } from "lucide-react";
 import Link from "next/link";
 import { SidebarInset } from "@/components/ui/sidebar";
-import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
+
+import { useUserRole } from "@/features/auth/hooks/useUserRole";
 import { useLogout } from "@/features/auth/hooks/useLogout";
-import { ROLES } from "@/lib/constants/roles";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SettingsPage() {
-  const { data: user, isLoading } = useCurrentUser();
+  const { user, isLoading } = useUserRole();
   const logoutMutation = useLogout();
 
   const sections = [
@@ -23,7 +23,14 @@ export default function SettingsPage() {
       href: "/dashboard/settings/account",
       color: "text-blue-500",
       bgColor: "bg-blue-50",
-      roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.USER],
+    },
+    {
+      title: "Team",
+      description: "Invite members and manage team access.",
+      icon: Users,
+      href: "/dashboard/settings/team",
+      color: "text-amber-500",
+      bgColor: "bg-amber-50",
     },
     {
       title: "Account Security",
@@ -32,7 +39,6 @@ export default function SettingsPage() {
       href: "/dashboard/settings/account/security",
       color: "text-emerald-500",
       bgColor: "bg-emerald-50",
-      roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.USER],
     },
     {
       title: "Billing & Usage",
@@ -41,7 +47,6 @@ export default function SettingsPage() {
       href: "/dashboard/settings/billing",
       color: "text-indigo-500",
       bgColor: "bg-indigo-50",
-      roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.USER],
     },
     {
       title: "Phone Management",
@@ -50,8 +55,6 @@ export default function SettingsPage() {
       href: "/dashboard/settings/phone",
       color: "text-violet-500",
       bgColor: "bg-violet-50",
-      // Only admins/super_admins usually manage phone numbers for the org
-      roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN],
     },
     {
       title: "System Administration",
@@ -60,8 +63,6 @@ export default function SettingsPage() {
       href: "/dashboard/settings/admin/telephony",
       color: "text-rose-500",
       bgColor: "bg-rose-50",
-      // Our mapped "Super Admin" is the backend "admin" role
-      roles: [ROLES.ADMIN],
     },
     {
       title: "Integrations",
@@ -70,19 +71,23 @@ export default function SettingsPage() {
       href: "/dashboard/settings/integrations",
       color: "text-orange-500",
       bgColor: "bg-orange-50",
-      roles: [ROLES.ADMIN],
     },
   ];
 
-  // Helper to check if user has access to a section
-  const canAccess = (allowedRoles: string[]) => {
-    if (!user?.role) return false;
-    // Map backend 'admin' to both ADMIN and SUPER_ADMIN concepts for now
-    if (user.role === "admin") return true;
-    return allowedRoles.includes(user.role);
-  };
+  const { isSuperAdmin, isOrgAdmin, isOrgOwner } = useUserRole();
 
-  const visibleSections = sections.filter((section) => canAccess(section.roles));
+  const visibleSections = sections.filter((section) => {
+    // System Admin only
+    if (section.href.includes("/admin/")) return isSuperAdmin;
+
+    // Org Admin/Owner only
+    if (section.href.includes("/team")) return isOrgAdmin;
+    if (section.href.includes("/billing")) return isOrgOwner;
+    if (section.href.includes("/phone")) return isOrgAdmin;
+
+    // Everyone
+    return true;
+  });
 
   if (isLoading) {
     return (

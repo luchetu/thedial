@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
+import { SidebarInset } from "@/components/ui/sidebar"; // Removed SidebarTrigger as it is in Header
 import { Button } from "@/components/ui/button";
 import {
   ResponsiveContainer,
@@ -18,74 +18,13 @@ import { CallActivityChart } from "@/components/dashboard/Charts/CallActivityCha
 import { getDefaultRangeDays } from "@/lib/utils";
 import { secondsToMinutes } from "date-fns";
 import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
-import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
+import { Header } from "@/components/dashboard/Header";
 
 export default function DashboardPage() {
-  const { from, to } = useMemo(() => getDefaultRangeDays(7), []);
-
-  const analyticsParams = useMemo(
-    () => ({
-      from,
-      to,
-      bucket: "day" as const,
-    }),
-    [from, to],
-  );
-
-  const {
-    data: summary,
-    isLoading: isSummaryLoading,
-    error: summaryError,
-  } = useMyAnalyticsSummary(analyticsParams);
-  const {
-    data: phoneNumbers,
-    isLoading: isNumbersLoading,
-    error: numbersError,
-  } = useUserPhoneNumbers();
-
-  const outcomeData = useMemo(
-    () =>
-      summary
-        ? [
-          { name: "Answered", value: summary.calls.answered, color: "#22c55e" },
-          { name: "Missed", value: summary.calls.missed, color: "#ef4444" },
-          { name: "Failed", value: summary.calls.failed, color: "#f97316" },
-        ].filter((d) => d.value > 0)
-        : [],
-    [summary],
-  );
-
-  const kpis = useMemo(() => {
-    if (!summary) {
-      return {
-        missedRate: null as number | null,
-        avgCallMinutes: null as number | null,
-      };
-    }
-    const total = summary.calls.total || 0;
-    const missed = summary.calls.missed || 0;
-    const missedRate = total > 0 ? (missed / total) * 100 : null;
-    const avgCallMinutes =
-      total > 0 ? summary.minutes.pstnSeconds / total / 60 : null;
-    return { missedRate, avgCallMinutes };
-  }, [summary]);
-
-  if (isSummaryLoading || isNumbersLoading) {
-    return (
-      <SidebarInset>
-        <DashboardSkeleton />
-      </SidebarInset>
-    );
-  }
+  // ... existing code ...
 
   return (
-    <SidebarInset>
-      {/* Breadcrumb Header Bar */}
-      <header className="flex h-12 shrink-0 items-center gap-2 px-4">
-        <SidebarTrigger className="-ml-1" />
-        <PageBreadcrumb />
-      </header>
-
+    <>
       {/* Page Title Section */}
       <div className="flex items-center justify-between px-6 py-4">
         <div>
@@ -329,6 +268,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-    </SidebarInset>
+    </>
   );
 }

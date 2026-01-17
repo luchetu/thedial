@@ -29,10 +29,13 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface OutboundCallDialerProps {
   contactId?: string;
+  onCallStart?: (call: any) => void;
+  activeCall?: any;
 }
 
 export function OutboundCallDialer({
   contactId,
+  onCallStart,
 }: OutboundCallDialerProps) {
   const router = useRouter();
 
@@ -266,8 +269,8 @@ export function OutboundCallDialer({
                 <button
                   onClick={() => setCallMode("pstn")}
                   className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-all ${callMode === "pstn"
-                      ? "bg-white text-slate-800 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700"
+                    ? "bg-white text-slate-800 shadow-sm"
+                    : "text-slate-500 hover:text-slate-700"
                     }`}
                 >
                   Phone Call
@@ -275,8 +278,8 @@ export function OutboundCallDialer({
                 <button
                   onClick={() => setCallMode("whatsapp")}
                   className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 ${callMode === "whatsapp"
-                      ? "bg-[#25D366] text-white shadow-sm"
-                      : "text-slate-500 hover:text-slate-700"
+                    ? "bg-[#25D366] text-white shadow-sm"
+                    : "text-slate-500 hover:text-slate-700"
                     }`}
                 >
                   <span>WhatsApp</span>
@@ -320,8 +323,8 @@ export function OutboundCallDialer({
                 disabled={!destinationNumber.trim() || !selectedPhoneNumberId || isConnecting}
                 size="lg"
                 className={`w-16 h-16 rounded-full text-white shadow-lg transition-all hover:scale-105 active:scale-95 flex items-center justify-center p-0 shrink-0 ring-4 backdrop-blur-sm ${callMode === "whatsapp"
-                    ? "bg-[#25D366] hover:bg-[#20bd5a] shadow-[0_8px_24px_-4px_rgba(37,211,102,0.4)] ring-[#25D366]/30"
-                    : "bg-green-500 hover:bg-green-400 shadow-[0_8px_24px_-4px_rgba(34,197,94,0.4)] ring-green-100/50"
+                  ? "bg-[#25D366] hover:bg-[#20bd5a] shadow-[0_8px_24px_-4px_rgba(37,211,102,0.4)] ring-[#25D366]/30"
+                  : "bg-green-500 hover:bg-green-400 shadow-[0_8px_24px_-4px_rgba(34,197,94,0.4)] ring-green-100/50"
                   }`}
               >
                 {isConnecting ? (

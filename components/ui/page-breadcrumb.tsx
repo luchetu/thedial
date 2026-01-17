@@ -31,8 +31,8 @@ export function PageBreadcrumb({ className }: PageBreadcrumbProps) {
     return (
         <Breadcrumb className={className}>
             <BreadcrumbList>
-                {breadcrumbs.slice(0, -1).map((crumb, index) => {
-                    const isLast = index === breadcrumbs.length - 2;
+                {breadcrumbs.map((crumb, index) => {
+                    const isLast = index === breadcrumbs.length - 1;
 
                     return (
                         <Fragment key={crumb.href}>

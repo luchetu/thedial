@@ -7,6 +7,7 @@ import { Plus, Loader2, Phone, XCircle, Settings } from "lucide-react";
 import { PhoneNumbersEmptyState } from "@/components/phone-numbers/PhoneNumbersEmptyState";
 import { AddPhoneNumberDialog } from "@/components/phone-numbers/AddPhoneNumberDialog";
 import { PhoneNumberConfigDialog } from "@/components/phone-numbers/PhoneNumberConfigDialog";
+import { BuyNumberModal } from "@/features/billing/components/BuyNumberModal";
 import { useUserPhoneNumbers } from "@/features/phone-numbers/hooks/useUserPhoneNumbers";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -102,14 +103,7 @@ export default function PhoneSettingsPage() {
           <PageBreadcrumb />
           <h1 className="text-lg font-semibold">Phone Numbers</h1>
           <div className="flex-1" />
-          <Button
-            variant="secondary"
-            onClick={() => setIsDialogOpen(true)}
-            className="flex items-center gap-2"
-          >
-            <Plus className="h-4 w-4" />
-            Add Phone Number
-          </Button>
+          <BuyNumberModal />
         </header>
 
         {/* Content */}

@@ -201,7 +201,7 @@ export default function FinancePage() {
                                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-900">3</div>
                                     <div>
                                         <h4 className="font-semibold text-slate-900">Finance-Optimized AI</h4>
-                                        <p className="text-sm text-slate-500 mt-1">The Dial AI automatically extracts allocation preferences, market sentiment, and life events for immediate CRM updating.</p>
+                                        <p className="text-sm text-slate-500 mt-1">The Dial AI automatically extracts allocation preferences, client sentiment, and life events for immediate CRM updating.</p>
                                     </div>
                                 </div>
                             </div>

@@ -67,7 +67,7 @@ export function TrunkForm({
       const provider = getProviderFromType(values.type);
       // Twilio trunks are always outbound
       const direction = values.type === "twilio" ? "outbound" : values.direction;
-      
+
       const request: CreateTrunkRequest | UpdateTrunkRequest = {
         name: values.name,
         type: values.type,
@@ -91,7 +91,7 @@ export function TrunkForm({
         request.terminationSipDomain = values.terminationSipDomain.trim();
         request.credentialMode = values.credentialMode;
         if (values.credentialMode === "existing") {
-          request.credentialListSid = values.credentialListSid.trim();
+          request.credentialListSid = values.credentialListSid?.trim();
         } else {
           request.credentialListName = values.credentialListName.trim() || undefined;
           request.twilioUsername = values.twilioUsername.trim() || undefined;
@@ -112,13 +112,13 @@ export function TrunkForm({
         {showBasicInfo && (
           <TrunkRegistryForm form={form} isLoading={isLoading} showTitle={mode === "edit"} lockType={lockType} />
         )}
-        
+
         {showConfiguration && (
           <div className={showBasicInfo ? "border-t pt-6" : ""}>
-            <TrunkConfigurationForm 
-              form={form} 
-              isLoading={isLoading} 
-              showTitle={mode === "edit"} 
+            <TrunkConfigurationForm
+              form={form}
+              isLoading={isLoading}
+              showTitle={mode === "edit"}
               isEditMode={isEditMode || mode === "edit" || mode === "configuration-only"}
               twilioTrunkSid={twilioTrunkSid}
               existingCredentialListSid={existingCredentialListSid}

@@ -5,10 +5,12 @@ export type User = {
   authProvider: string;
   emailVerified: boolean;
   isActive: boolean;
-  role?: string;
+  role?: "super_admin" | "user" | string;
   recordingConsent: boolean;
   termsAcceptedAt?: string | null;
   plan?: string;
+  organizationId?: string;
+  orgRole?: "owner" | "admin" | "member" | string;
   createdAt?: string;
   updatedAt?: string;
 };
